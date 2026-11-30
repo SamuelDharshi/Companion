@@ -729,16 +729,17 @@ to the relayer's own count, and saying so, if the indexer is unreachable).
 | [`relayer/`](relayer) | Gas sponsorship, `eth_sendRawTransactionSync`, intent API |
 | [`agent/`](agent) | Allowance runner, keeper, classifier, pager |
 | [`cre/`](cre) | A Chainlink CRE workflow that reads the vault on Monad testnet and drives the allowance and the unanswered holds through the agent. `cre workflow simulate` passes against the live chain; output in [`docs/cre-simulation.txt`](docs/cre-simulation.txt). Not deployed to the CRE network. |
-| [`indexer/`](indexer) | The Envio HyperIndex 3 indexer (config, schema with derived entities, handlers). **Live on Envio Cloud**; the app reads it. |
+| [`indexer/`](indexer) | The Envio HyperIndex 3 indexer (config, schema with derived entities, handlers). Ran on Envio Cloud and the app read it; **offline as of 30 Nov 2026**. |
 | [`app/`](app) | Expo app — both roles, every screen |
 | [`frontend/`](frontend) | The landing page (Next.js, three.js globe). Its numbers come from a real run on the live vault (`frontend/data/demo.json`). |
 | [`packages/shared`](packages/shared) | Chain config, ABIs, action hashes, merkle trees, copy-safe money formatting |
 | [`packages/evm`](packages/evm) | Vault bindings shared by relayer and agent |
 
 **Who custodies what:** the family's money sits in `ThunaiVault`, accounted per family,
-because escrow *is* the feature. No server key can move it. Outflows need Arjun's signature
-plus contract rules, and anything held needs Kavya's passkey. *No company can move your money,
-including us.*
+because escrow *is* the feature. The relayer and agent keys cannot spend it. Outflows need Arjun's signature
+plus contract rules, and anything held needs Kavya's passkey. **One exception:** money from home that has not yet been sent on (CTK)
+is exposed to the vault's owner key, which is ours. The owner chooses the swap contract (`setAgora`), and that contract gets unlimited
+approval over the vault's CTK. See [Honest limits](#14-honest-limits).
 
 ```
    WHO CAN DO WHAT
@@ -957,7 +958,7 @@ Passkeys need a secure context, so use `https://` or `localhost`. See [`docs/DEM
 
 | The bounty asks for | Companion | Where |
 |---|---|---|
-| A HyperIndex indexer, deployed, with config, schema and handlers | Live on Envio Cloud: 16 events from the vault and ScamSignals, derived entities (`Family` with its holds, payouts, checks and SOS) and an aggregate `NetworkStats` | `indexer/config.yaml`, `indexer/schema.graphql`, `indexer/src/EventHandlers.ts` |
+| A HyperIndex indexer, deployed, with config, schema and handlers | Deployed on Envio Cloud (offline as of 30 Nov 2026): 16 events from the vault and ScamSignals, derived entities (`Family` with its holds, payouts, checks and SOS) and an aggregate `NetworkStats` | `indexer/config.yaml`, `indexer/schema.graphql`, `indexer/src/EventHandlers.ts` |
 | It drives a feature | The app's **Our network** screen and the evidence on every hold card ("N verified families reported this payee") read Envio | `app/src/network.ts` |
 | Data flowing end to end | Stop a payment in the app, and the count rises in the playground and in the app | [Endpoint](https://indexer.dev.hyperindex.xyz/228e4fb/v1/graphql), [Envio video](https://www.youtube.com/watch?v=Zd7OxzkSmko) (1:10) |
 
@@ -989,6 +990,9 @@ Stated here rather than discovered by a judge.
 - **The vault was approved through Agora's testnet self-service.** On testnets Agora runs a Whitelister anyone may call; on
   mainnet, approval needs Agora's KYC. The relayer's CTK came from Agora's AUSD faucet, swapped on the pair, because Monad
   testnet has no CTK faucet.
+- **The vault's owner can redirect unsent money.** `setAgora` accepts any address and gives it unlimited approval over the vault's
+  CTK, with no delay. The student's AUSD balance and held payments are not covered by that approval. A real-money vault must fix the
+  pair at deployment or put a time delay on changing it. It would need a redeploy, so it is listed here instead.
 - **The swap sets no minimum output.** Our vault calls the pair with `amountOutMin` 0. At the pair's fixed 1:1 testnet price
   that is harmless (every swap returned what it put in), but a mainnet vault should take a quote from `getAmountsOut` as the
   floor, as Agora's guide does. It would need a redeploy, so it is listed here instead.
@@ -1005,8 +1009,8 @@ Stated here rather than discovered by a judge.
   to the Home Screen.
 - **The AI explanation is optional.** Fixed rules decide every hold. A language model can write the
   explanation when an API key with credit is set, and it can never move money.
-- **The indexer is on Envio Cloud's free development plan.** If it is gone, the counters fall back to our relayer's own count, and
-  the screens say which source they used.
+- **The indexer is offline as of 30 Nov 2026.** It ran on Envio Cloud's free development plan. Without it, the counters fall back to
+  our relayer's own count, and the screens say which source they used.
 - **PRF notes key on a real phone is unverified.** The notes are encrypted and stored onchain and the round trip is
   tested, but with a stand-in for the authenticator's PRF output.
 - **Nothing on the landing page is invented.** Every figure is from a real run on the live vault (family 15), with a
