@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Who can move the money?",
-    a: "No company can, including us. Spending needs Arjun's signature plus the contract's rules, and releasing anything held needs Kavya's passkey.",
+    a: "Spending Arjun's balance needs his signature plus the contract's rules, and releasing anything held needs Kavya's passkey. One limit in this testnet version: as the contract's owner, we control the swap that converts money from home, so money not yet sent on still depends on trusting us.",
   },
 ];
 

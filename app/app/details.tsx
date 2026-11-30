@@ -241,8 +241,9 @@ export default function Details() {
           <Proof>available · {formatAusd(BigInt(family.balance))} (Agora's US-dollar stablecoin)</Proof>
           <Proof>from home, not yet sent on · {family.homeBalanceLabel}</Proof>
           <Small>
-            Your family&apos;s money sits in the contract, counted to your family alone. No
-            company can move it, including us.
+            Your family&apos;s money sits in the contract, counted to your family alone. We cannot
+            spend the available balance. In this test version, money from home that is not yet sent
+            on still depends on trusting us.
           </Small>
         </Card>
       ) : null}
