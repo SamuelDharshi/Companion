@@ -10,7 +10,7 @@
 | 2 | [Mera, Best Mera-Powered UX](#mera-ux) | Entered. |
 | 3 | [Mera, One Passkey, Many Keys](#mera-many-keys) | Entered. |
 | 4 | [Best Community Team](#best-community-team) | **Only if our campus group is in the portal's list of onboarded communities.** Group: **[YOUR CAMPUS GROUP]**. If it is not listed, we do not enter. |
-| 5 | [Envio, Best Use of Envio](#envio) | Entered. HyperIndex 3 deployed on Envio Cloud, synced to the chain head, and read by the app. |
+| 5 | [Envio, Best Use of Envio](#envio) | Entered. HyperIndex 3 was deployed on Envio Cloud and read by the app; **offline as of 30 Nov 2026**. |
 | 6 | [Chainlink, Best workflow with CRE](#chainlink-cre) | Entered. `cre workflow simulate` passes against the live chain. Not deployed to the CRE network. |
 | 7 | [Alchemy, Best Projects using Alchemy](#alchemy) | Entered. Failover RPC live and verified; webhook deliveries reach the deployed agent; the vault-filtered webhook has not fired yet. |
 
@@ -286,7 +286,7 @@ watching, and cannot be made to start it again. Tests: `test_DuressKeyFreezesOut
 
 ## Envio
 
-**Status: deployed and live.** Envio HyperIndex 3.14 on Envio Cloud, indexing Monad testnet (chain 10143) from the block the vault
+**Status: offline as of 30 Nov 2026** (the endpoint answers 404). The details below describe it as verified on 13 Oct 2026. Envio HyperIndex 3.14 on Envio Cloud, indexing Monad testnet (chain 10143) from the block the vault
 was created in (70,125,617, the Agora vault) and following the chain head. GraphQL endpoint: `https://indexer.dev.hyperindex.xyz/228e4fb/v1/graphql`.
 
 Asked for: *how your project meaningfully uses Envio's HyperIndex, HyperSync or HyperRPC to power real on-chain data.*

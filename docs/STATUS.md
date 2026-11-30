@@ -3,6 +3,11 @@
 The single source of truth for what works. Every claim in the README, `docs/SUBMISSION.md` and on the
 landing page must match one of the three lists below. Last updated after the final testnet run.
 
+## Offline as of 30 Nov 2026
+
+The Envio GraphQL endpoint (`https://indexer.dev.hyperindex.xyz/228e4fb/v1/graphql`) answers **404**. The cause is not yet checked.
+The app's code falls back to the relayer's own count and labels it. Envio results below are from 13 Oct 2026, when it was live.
+
 ## Verified on Monad testnet
 
 `pnpm e2e:testnet` plays the whole scene against the live relayer and agent with fresh random keys.
@@ -140,6 +145,7 @@ Read from the pages in the hackathon resources list, 11 Oct 2026:
 ## Honest limits (copy these into the submission)
 
 - Testnet only. The tokens are labelled stand-ins and carry no real value.
+- The vault's owner (us) can point `setAgora` at any contract, which then has unlimited approval over the vault's CTK (money from home not yet sent on). Needs a redeploy to fix.
 - Agora approval came from Agora's testnet self-service Whitelister (mainnet needs KYC). The swap sets no minimum output, fine at the testnet's 1:1 price, not on mainnet.
 - Face ID works in the phone's browser, not inside Expo Go.
 - It protects money held in the app, not the student's bank account. Silent SOS and Check on Arjun break the isolation instead.

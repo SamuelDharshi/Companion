@@ -18,7 +18,7 @@ Every guide in one place. Start with the first three; the rest are for a specifi
 | Website (landing page) | https://companion-monad.vercel.app |
 | The app | https://companion-monad.vercel.app/app |
 | Relayer and agent (Render) | https://companion-api-27cv.onrender.com (`/health`, `/agent/health`) |
-| Envio GraphQL | https://indexer.dev.hyperindex.xyz/228e4fb/v1/graphql |
+| Envio GraphQL (offline as of 30 Nov 2026) | https://indexer.dev.hyperindex.xyz/228e4fb/v1/graphql |
 | Code | https://github.com/SamuelDharshi/Companion |
 | Videos (demo, pitch, one per bounty) | https://youtube.com/playlist?list=PLY0VC16z_Ksc |
 | Landing page screenshots | [`images/`](images) |
